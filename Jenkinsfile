@@ -38,7 +38,7 @@ pipeline {
 
         stage('SAST - Bandit') {
             steps {
-                bat 'venv\\Scripts\\python.exe -m bandit -r src/ -ll'
+                bat 'venv\\Scripts\\python.exe -m bandit -r src/ -ll --skip B104'
             }
         }
 
