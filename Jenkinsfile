@@ -19,8 +19,12 @@ pipeline {
         stage('Setup') {
             steps {
                 bat '''
-                python -m venv venv
+                if exist venv rmdir /s /q venv
+
+                "C:\\Users\\yahya\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -m venv venv
+
                 venv\\Scripts\\python.exe -m pip install --upgrade pip
+
                 venv\\Scripts\\python.exe -m pip install -r requirements.txt
                 '''
             }
