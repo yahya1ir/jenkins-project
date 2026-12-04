@@ -112,4 +112,26 @@ stage('Secrets Scan - Gitleaks') {
             echo 'Fin du pipeline DevSecOps'
         }
     }
+
+stage('Docker Diagnostic') {
+    steps {
+        bat '''
+            echo ===== JENKINS USER =====
+            whoami
+
+            echo ===== DOCKER LOCATION =====
+            where.exe docker
+
+            echo ===== DOCKER CONTEXT =====
+            docker context show
+
+            echo ===== DOCKER CONNECTION =====
+            docker version
+
+            echo ===== DOCKER HOST =====
+            echo %DOCKER_HOST%
+        '''
+    }
+}
+
 }
