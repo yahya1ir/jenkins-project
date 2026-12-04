@@ -42,11 +42,15 @@ pipeline {
             }
         }
 
-        stage('Secrets Scan - Gitleaks') {
-            steps {
-                bat 'gitleaks dir .'
-            }
-        }
+     
+stage('Secrets Scan - Gitleaks') {
+    steps {
+        bat '''
+            "C:\\Users\\yahya\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\\gitleaks.exe" dir .
+        '''
+    }
+}
+
 
         stage('Docker Build + Scan') {
             steps {
