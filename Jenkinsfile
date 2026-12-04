@@ -42,15 +42,34 @@ pipeline {
             }
         }
 
-     
-stage('Secrets Scan - Gitleaks') {
-    steps {
-        bat '''
-            "C:\\Users\\yahya\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\\gitleaks.exe" dir .
-        '''
-    }
-}
+        stage('Secrets Scan - Gitleaks') {
+            steps {
+                bat '''
+                "C:\\Users\\yahya\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe\\gitleaks.exe" dir .
+                '''
+            }
+        }
 
+        stage('Docker Diagnostic') {
+            steps {
+                bat '''
+                echo ===== JENKINS USER =====
+                whoami
+
+                echo ===== DOCKER LOCATION =====
+                where.exe docker
+
+                echo ===== DOCKER CONTEXT =====
+                docker context show
+
+                echo ===== DOCKER CONNECTION =====
+                docker version
+
+                echo ===== DOCKER HOST =====
+                echo %DOCKER_HOST%
+                '''
+            }
+        }
 
         stage('Docker Build + Scan') {
             steps {
@@ -112,26 +131,4 @@ stage('Secrets Scan - Gitleaks') {
             echo 'Fin du pipeline DevSecOps'
         }
     }
-
-stage('Docker Diagnostic') {
-    steps {
-        bat '''
-            echo ===== JENKINS USER =====
-            whoami
-
-            echo ===== DOCKER LOCATION =====
-            where.exe docker
-
-            echo ===== DOCKER CONTEXT =====
-            docker context show
-
-            echo ===== DOCKER CONNECTION =====
-            docker version
-
-            echo ===== DOCKER HOST =====
-            echo %DOCKER_HOST%
-        '''
-    }
-}
-
 }
