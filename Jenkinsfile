@@ -75,7 +75,8 @@ pipeline {
             steps {
                 bat '''
                 docker build -t mon_app:latest .
-                trivy image mon_app:latest
+
+                "C:\\Users\\yahya\\AppData\\Local\\Microsoft\\WinGet\\Packages\\AquaSecurity.Trivy_Microsoft.Winget.Source_8wekyb3d8bbwe\\trivy.exe" image mon_app:latest
                 '''
             }
         }
